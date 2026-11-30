@@ -94,7 +94,7 @@ def automation():
                 break
 
             # 1. Удержание ЛКМ + случайное нажатие Mouse 4
-            click_duration = random.uniform(0.4, 0.87)
+            click_duration = random.uniform(0.8, 1.3)
 
             pyautogui.mouseDown(button="left")
 
@@ -159,7 +159,7 @@ def automation():
 
                     time.sleep(0.05)
 
-                # Отпускаем обе кнопки после каждого удержания
+                # Отпускаем обе кнопки
                 pyautogui.mouseUp(button="right")
                 pyautogui.mouseUp(button="left")
 
@@ -168,21 +168,22 @@ def automation():
                 if shutdown.is_set() or not running.is_set():
                     break
 
+                # Пауза перед пробелом
+                if interruptible_wait(random.uniform(0.15, 0.4)):
+                    break
+
+                # Нажатие пробела
+                pyautogui.keyDown("space")
+                print(f"[KEYBOARD] Пробел после удержания {hold_number + 1}/2")
+
+                if interruptible_wait(random.uniform(0.07, 0.16)):
+                    break
+
+                pyautogui.keyUp("space")
+
+            # Проверка остановки после двух удержаний
             if shutdown.is_set() or not running.is_set():
                 break
-
-            # 5. Небольшая пауза перед пробелом
-            if interruptible_wait(random.uniform(0.15, 0.4)):
-                break
-
-            # 6. Нажатие пробела
-            pyautogui.keyDown("space")
-            print("[KEYBOARD] Пробел")
-
-            if interruptible_wait(random.uniform(0.07, 0.16)):
-                break
-
-            pyautogui.keyUp("space")
 
             # 7. Пауза перед следующим циклом
             if interruptible_wait(random.uniform(0.4, 0.9)):
