@@ -167,7 +167,15 @@ def automation():
 
                 if shutdown.is_set() or not running.is_set():
                     break
-                
+
+                # Пауза перед пробелом
+                if interruptible_wait(random.uniform(0.15, 0.4)):
+                    break
+
+                # Нажатие пробела
+                pyautogui.keyDown("space")
+                print(f"[KEYBOARD] Пробел после удержания {hold_number + 1}/2")
+
                 # Дополнительное выполнение пункта №1 только после удержания 1/2
                 if hold_number == 0:
 
@@ -198,14 +206,6 @@ def automation():
                         pyautogui.mouseUp(button="left")
 
                     print("[MOUSE] Дополнительное удержание завершено")
-
-                # Пауза перед пробелом
-                if interruptible_wait(random.uniform(0.15, 0.4)):
-                    break
-
-                # Нажатие пробела
-                pyautogui.keyDown("space")
-                print(f"[KEYBOARD] Пробел после удержания {hold_number + 1}/2")
 
                 if interruptible_wait(random.uniform(0.07, 0.16)):
                     break
