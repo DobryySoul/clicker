@@ -167,6 +167,37 @@ def automation():
 
                 if shutdown.is_set() or not running.is_set():
                     break
+                
+                # Дополнительное выполнение пункта №1 только после удержания 1/2
+                if hold_number == 0:
+
+                    click_duration = random.uniform(0.8, 1.3)
+                    mouse4_delay = random.uniform(0.05, max(0.05, click_duration - 0.1))
+
+                    pyautogui.mouseDown(button="left")
+                    mouse4_pressed = False
+
+                    print(f"[MOUSE] Дополнительное удержание ЛКМ: {click_duration:.2f} сек")
+
+                    try:
+                        if interruptible_wait(mouse4_delay):
+                            break
+
+                        mouse.press(Button.x1)
+                        mouse4_pressed = True
+
+                        print("[MOUSE] Mouse 4 нажата")
+
+                        if interruptible_wait(click_duration - mouse4_delay):
+                            break
+
+                    finally:
+                        if mouse4_pressed:
+                            mouse.release(Button.x1)
+
+                        pyautogui.mouseUp(button="left")
+
+                    print("[MOUSE] Дополнительное удержание завершено")
 
                 # Пауза перед пробелом
                 if interruptible_wait(random.uniform(0.15, 0.4)):
