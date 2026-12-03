@@ -173,8 +173,9 @@ def automation():
                     break
 
                 # Нажатие пробела
-                pyautogui.keyDown("space")
+                pyautogui.press("space")
                 print(f"[KEYBOARD] Пробел после удержания {hold_number + 1}/2")
+
 
                 # Дополнительное выполнение пункта №1 только после удержания 1/2
                 if hold_number == 0:
@@ -209,8 +210,6 @@ def automation():
 
                 if interruptible_wait(random.uniform(0.07, 0.16)):
                     break
-
-                pyautogui.keyUp("space")
 
             # Проверка остановки после двух удержаний
             if shutdown.is_set() or not running.is_set():
